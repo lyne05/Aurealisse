@@ -1,24 +1,32 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Drawer } from "expo-router/drawer";
+import "react-native-gesture-handler";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import Sidebar from "../src/components/Sidebar";
+import { AppProvider } from "../src/context/AppContext";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+function LayoutWithDrawer() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Drawer
+      screenOptions={{
+        headerShown: false,
+        drawerStyle: { width: 260 },
+      }}
+      drawerContent={() => <Sidebar />}
+    >
+      <Drawer.Screen name="index" />
+      <Drawer.Screen name="wishlist" />
+      <Drawer.Screen name="profile" />
+      <Drawer.Screen name="history/index" />
+    </Drawer>
+  );
+}
+
+export default function Layout() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <AppProvider>
+        <LayoutWithDrawer />
+      </AppProvider>
+    </GestureHandlerRootView>
   );
 }
